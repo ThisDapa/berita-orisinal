@@ -192,6 +192,7 @@ def periksa(a, korpus_teks, tautan=True):
     masalah += cek_hari(teks + '\n' + tanpa_tautan(a.get('caption', '')))
     if tautan:
         urls = [a.get('source_url', '')] + re.findall(r'\]\((https?://[^)\s]+)\)', json.dumps(a, ensure_ascii=False))
+        urls += [b.get('url', '') for b in a.get('blocks', []) if b.get('t') == 'embed']
         masalah += [f'tautan tidak bisa dibuka: {x}' for x in cek_tautan([u for u in urls if u])]
     return masalah
 

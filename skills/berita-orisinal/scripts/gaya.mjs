@@ -75,6 +75,62 @@ export const domainMedia = (url) => {
   }
 };
 
+// Platform yang dirender blok embed: YouTube sebagai pemutar video, lainnya sebagai kartu tautan unggahan.
+export const HOST_EMBED = ['youtube.com', 'youtu.be', 'x.com', 'twitter.com', 'instagram.com', 'tiktok.com',
+  'facebook.com', 'threads.net'];
+const jumlahKata = (t) => tanpaTautan(t).split(/\s+/).filter(Boolean).length;
+
+// Ragam blok editor (Tambah blok) agar berita tidak berupa dinding paragraf. Lihat references/blok.md.
+export function periksaBlok(a) {
+  const b = a.blocks || [];
+  const isi = b.filter((x) => x.t === 'p').reduce((n, x) => n + jumlahKata(x.text), 0);
+  const ada = (...t) => b.filter((x) => t.includes(x.t)).length;
+  const masalah = [];
+  if (b[0]?.t !== 'p') masalah.push('blok pertama harus paragraf (dateline ditempel di paragraf pertama)');
+  if (isi >= 400 && ada('h2') < 2) masalah.push(`baru ${ada('h2')} subjudul H2; berita sepanjang ini butuh minimal 2`);
+  if (!ada('ul', 'ol')) masalah.push('belum ada daftar berbutir atau bernomor untuk data, jadwal, atau langkah');
+  if (!ada('quote', 'image', 'embed'))
+    masalah.push('belum ada kutipan resmi, gambar di isi, atau embed; pakai minimal satu agar berita tidak monoton');
+  let beruntun = 0;
+  for (const [i, x] of b.entries()) {
+    beruntun = x.t === 'p' ? beruntun + 1 : 0;
+    if (beruntun === 5) masalah.push(`lima paragraf beruntun di blok ${i - 3} hingga ${i + 1}; selipkan subjudul, daftar, kutipan, atau gambar`);
+    if (x.t === 'p' && jumlahKata(x.text) > 70) masalah.push(`paragraf blok ${i + 1} berisi ${jumlahKata(x.text)} kata (maks. 70)`);
+    if ((x.t === 'h2' || x.t === 'h3') && ['h2', 'h3'].includes(b[i + 1]?.t))
+      masalah.push(`subjudul blok ${i + 1} langsung diikuti subjudul lain`);
+    if ((x.t === 'h2' || x.t === 'h3') && (x.text || '').length > 80) masalah.push(`subjudul blok ${i + 1} lebih dari 80 karakter`);
+    if (x.t === 'quote' && !x.cite?.trim()) masalah.push(`kutipan blok ${i + 1} belum menyebut sumbernya (cite)`);
+    if (x.t === 'quote' && /^["“'‘]|["”'’]$/.test((x.text || '').trim()))
+      masalah.push(`kutipan blok ${i + 1} tidak perlu tanda kutip; situs menambahkannya sendiri`);
+    if (x.t === 'image' && !(x.src && x.caption?.trim() && x.credit?.trim() && x.alt?.trim()))
+      masalah.push(`gambar blok ${i + 1} butuh src, caption, kredit, dan alt`);
+    if (x.t === 'image' && /\bgoogle\b/i.test(x.credit || '')) masalah.push(`gambar blok ${i + 1} berkredit Google: dilarang`);
+    if (x.t === 'embed') {
+      let host = '';
+      try {
+        const u = new URL(x.url);
+        host = u.protocol === 'https:' ? u.hostname.replace(/^(www|m)\./, '') : '';
+      } catch {}
+      if (!HOST_EMBED.includes(host)) masalah.push(`embed blok ${i + 1} harus tautan https YouTube, X, Instagram, TikTok, Facebook, atau Threads`);
+    }
+    if (x.t === 'readalso' && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.slug || '')) masalah.push(`Baca Juga blok ${i + 1} butuh slug berita`);
+  }
+  if (ada('readalso') > 2) masalah.push(`${ada('readalso')} blok Baca Juga; cukup satu atau dua`);
+  if (ada('image') > 3) masalah.push(`${ada('image')} gambar di isi; cukup satu sampai tiga`);
+  return masalah;
+}
+
+// Saran yang tidak menggagalkan pemeriksaan.
+export function saranBlok(a) {
+  const b = a.blocks || [];
+  const saran = [];
+  if (!b.some((x) => x.t === 'readalso')) saran.push('tambahkan satu blok Baca Juga ke berita terkait yang sudah tayang');
+  if (!b.some((x) => x.t === 'quote')) saran.push('kutipan resmi dari sumber primer membuat berita lebih hidup, bila tersedia');
+  if (!b.some((x) => x.t === 'image' || x.t === 'embed'))
+    saran.push('gambar kedua atau video resmi (embed YouTube) membantu pembaca, bila ada yang sah dipakai');
+  return saran;
+}
+
 export function periksaGaya(a, { kataMin = 450, kataMaks = 1100 } = {}) {
   const blok = (a.blocks || []).filter((b) => b.t !== 'quote' && b.t !== 'readalso' && b.t !== 'embed');
   const teksIsi = blok.flatMap((b) => b.items || [b.text || '']);
@@ -126,5 +182,5 @@ export function periksaGaya(a, { kataMin = 450, kataMaks = 1100 } = {}) {
     const d = u && domainMedia(u);
     if (d) masalah.push(`menautkan media lain (${d}); ganti dengan sumber primer atau buang fakta itu`);
   }
-  return masalah;
+  return [...masalah, ...periksaBlok(a)];
 }

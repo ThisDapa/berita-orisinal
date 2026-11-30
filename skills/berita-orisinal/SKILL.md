@@ -68,7 +68,10 @@ simpan keluarannya ke `hitungan.txt`.
 
 ## 5. Tulis naskah
 
-Baca `references/gaya-bahasa.md` sebelum menulis naskah pertama. Ringkasnya: suara redaktur berpengalaman,
+Baca `references/gaya-bahasa.md` dan `references/blok.md` sebelum menulis naskah pertama. Berita memakai ragam
+blok, bukan dinding paragraf: subjudul H2 setiap tiga atau empat paragraf, minimal satu daftar, kutipan resmi
+persis bila sumber memuatnya, gambar kedua atau embed dari kanal resmi, dan Baca Juga ke berita terkait di situs
+sendiri. Gaya bahasanya, ringkasnya: suara redaktur berpengalaman,
 lead 25 hingga 45 kata, isi 500 hingga 900 kata, tanpa titik koma, tanda hubung ganda, em dash, elipsis,
 tanda seru, huruf tebal, dan butir "Label: isi". Rata-rata paling banyak satu koma per kalimat. Tanpa frasa
 klise khas tulisan mesin. Atribusi ke dokumen dan tautan hanya ke sumber primer. Format file:
@@ -88,7 +91,8 @@ python3 -I scripts/cek_kemiripan.py naskah.json src/*.txt
 python3 -I scripts/cek_fakta.py naskah.json src/<sumber-primer>.txt hitungan.txt
 ```
 
-- `cek_naskah.mjs`: kolom wajib, tautan, gaya bahasa (`scripts/gaya.mjs`), kredit foto, dan tautan ke media lain.
+- `cek_naskah.mjs`: kolom wajib, tautan, gaya bahasa dan ragam blok (`scripts/gaya.mjs`), kredit foto, dan tautan
+  ke media lain. Saran (Baca Juga, kutipan, visual kedua) dicetak tanpa menggagalkan.
 - `cek_kemiripan.py`: kemiripan dengan setiap teks yang dibaca, termasuk portal. Gagal bila trigram sama lebih
   dari 15 persen atau ada kalimat yang separuhnya identik.
 - `cek_fakta.py`: setiap angka harus ada di sumber primer atau `hitungan.txt`, kutipan harus persis, tanggal

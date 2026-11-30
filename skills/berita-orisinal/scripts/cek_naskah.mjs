@@ -3,7 +3,7 @@
 // naskah.json berisi satu objek berita atau array berita (format: references/format-naskah.md). Exit 1 bila ada masalah.
 // Bila semua lolos, hasilnya dicatat di <naskah>.lolos.json bersama hasil cek_kemiripan.py dan cek_fakta.py.
 import { readFileSync } from 'node:fs';
-import { periksaGaya } from './gaya.mjs';
+import { periksaGaya, saranBlok } from './gaya.mjs';
 import { catatLolos } from './stempel.mjs';
 
 const args = process.argv.slice(2);
@@ -76,6 +76,7 @@ for (const a of Array.isArray(input) ? input : [input]) {
   total += bad.length;
   console.log(`${a.slug} | ${links.length} tautan | ${bad.length ? 'MASALAH:' : 'lolos'}`);
   for (const b of bad) console.log('  - ' + b);
+  for (const s of saranBlok(a)) console.log('  saran: ' + s);
 }
 catatLolos(file, 'draf', !total);
 process.exit(total ? 1 : 0);

@@ -6,7 +6,8 @@ ditulis dengan bahasa newsroom yang natural, lalu diperiksa otomatis:
 
 - **cek fakta**: setiap angka, kutipan, tanggal, dan tautan dicocokkan dengan teks sumber yang diunduh;
 - **cek kemiripan**: naskah tidak boleh mirip teks sumber atau portal lain;
-- **cek gaya**: tanpa titik koma, em dash, huruf tebal berlabel, frasa klise, dan koma berlebihan.
+- **cek gaya**: tanpa titik koma, em dash, huruf tebal berlabel, frasa klise, dan koma berlebihan;
+- **cek ragam blok**: subjudul, daftar, kutipan, gambar, embed, dan Baca Juga agar berita tidak monoton.
 
 Sesuai kebijakan Google untuk penayang (AdSense), UU Hak Cipta Pasal 43, dan Kode Etik Jurnalistik.
 
@@ -31,6 +32,7 @@ Bisa dipakai di Claude Code, Codex, Cursor, dan agen lain yang didukung CLI `ski
 | `scripts/cek_fakta.py` | Angka, kutipan, tanggal, nama hari, dan tautan terhadap sumber primer dan hitungan |
 | `scripts/stempel.mjs`, `scripts/stempel.py` | Catatan lolos pemeriksaan berbasis sidik isi naskah |
 | `references/gaya-bahasa.md` | Panduan gaya bahasa redaksi berbahasa Indonesia |
+| `references/blok.md` | Fungsi tiap blok (subjudul, daftar, kutipan, gambar, embed, Baca Juga) dan pola susunan per jenis berita |
 | `references/foto.md` | Sumber foto yang sah, termasuk akun resmi di media sosial dan izin pengunggah |
 | `references/rss-portal.txt` | Daftar RSS 20 portal yang sudah diuji |
 | `references/sumber-primer.md` | Daftar sumber primer di Indonesia |
