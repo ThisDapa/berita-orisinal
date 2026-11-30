@@ -1,7 +1,10 @@
-// Pemeriksa naskah: kolom wajib, tautan, gaya redaksi, dan frasa wawancara palsu.
+// Pemeriksa naskah: kolom wajib, tautan, dan gaya redaksi (gaya.mjs).
 // Pemakaian: node cek_naskah.mjs naskah.json [--rubrik "Nasional,Daerah,..."]
 // naskah.json berisi satu objek berita atau array berita (format: references/format-naskah.md). Exit 1 bila ada masalah.
+// Bila semua lolos, hasilnya dicatat di <naskah>.lolos.json bersama hasil cek_kemiripan.py dan cek_fakta.py.
 import { readFileSync } from 'node:fs';
+import { periksaGaya } from './gaya.mjs';
+import { catatLolos } from './stempel.mjs';
 
 const args = process.argv.slice(2);
 const at = args.indexOf('--rubrik');
@@ -31,13 +34,6 @@ const isUrl = (u) => {
     return false;
   }
 };
-const words = (a) =>
-  (a.blocks || [])
-    .flatMap((b) => b.items || [b.text || ''])
-    .map(plain)
-    .join(' ')
-    .split(/\s+/)
-    .filter(Boolean).length;
 
 const input = JSON.parse(readFileSync(file, 'utf8'));
 let total = 0;
@@ -46,7 +42,6 @@ for (const a of Array.isArray(input) ? input : [input]) {
   const body = JSON.stringify(a.blocks || []);
   const links = [...text.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => m[1]);
   const paragraphs = (a.blocks || []).filter((b) => b.t === 'p' && plain(b.text).trim().length >= 20).length;
-  const n = words(a);
   const rules = [
     ['judul minimal 10 karakter', (a.title || '').trim().length >= 10],
     ['lead minimal 40 karakter', (a.lead || '').trim().length >= 40],
@@ -63,21 +58,24 @@ for (const a of Array.isArray(input) ? input : [input]) {
     ['slug huruf kecil, angka, dan tanda hubung', /^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug || '')],
     ['meta_title terisi, maksimal 60 karakter', !!a.meta_title && a.meta_title.length <= 60],
     ['meta_desc terisi, maksimal 160 karakter', !!a.meta_desc && a.meta_desc.length <= 160],
-    ['tanpa em dash/en dash (pakai koma, titik, atau "hingga")', !/[—–]/.test(text)],
-    ['judul tanpa tanda seru atau kata clickbait', !/!|\b(geger|viral|heboh|misteri|wow)\b/i.test(a.title || '')],
+    [
+      'judul tanpa kata pancingan',
+      !/\b(geger|viral|heboh|misteri|wow|terungkap|ternyata)\b/i.test(a.title || '')
+    ],
     ['foto bukan dari Google Images', !/\bgoogle\b/i.test(a.credit || '')],
     [
-      'tanpa frasa wawancara yang tidak pernah terjadi',
-      !/kepada (redaksi|wartawan kami)|dihubungi redaksi/i.test(body)
-    ],
-    [`minimal 250 kata (sekarang ${n})`, n >= 250]
+      'tanpa frasa wawancara atau liputan langsung yang tidak pernah terjadi',
+      !/kepada (redaksi|wartawan kami)|dihubungi redaksi|wartawan kami|pantauan (redaksi|wartawan) di lokasi/i.test(body)
+    ]
   ];
   const bad = [
     ...rules.filter(([, ok]) => !ok).map(([k]) => k),
-    ...links.filter((u) => !isUrl(u)).map((u) => 'tautan bukan https dengan domain lengkap: ' + u)
+    ...links.filter((u) => !isUrl(u)).map((u) => 'tautan bukan https dengan domain lengkap: ' + u),
+    ...periksaGaya(a)
   ];
   total += bad.length;
-  console.log(`${a.slug} | ${n} kata | ${links.length} tautan | ${bad.length ? 'MASALAH:' : 'lolos'}`);
+  console.log(`${a.slug} | ${links.length} tautan | ${bad.length ? 'MASALAH:' : 'lolos'}`);
   for (const b of bad) console.log('  - ' + b);
 }
+catatLolos(file, 'draf', !total);
 process.exit(total ? 1 : 0);

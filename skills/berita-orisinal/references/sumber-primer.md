@@ -18,7 +18,7 @@ Tambahkan sumber baru yang terbukti berguna.
 
 | Topik | Sumber |
 | --- | --- |
-| Pemprov Sulsel | `https://sulselprov.go.id` (berita, siaran pers), JDIH Sulsel untuk Pergub |
+| Pemprov Sulsel | `https://sulselprov.go.id` (berita, siaran pers), JDIH Sulsel untuk Pergub. Isi berita dimuat JavaScript; teksnya bisa diambil dari `https://sulselprov.go.id/berita/<slug>/__data.json` |
 | Pemkot Makassar | `https://makassarkota.go.id` (berita resmi), JDIH Makassar untuk Perwali |
 | Provinsi lain di Sulawesi | `berita.gorontaloprov.go.id`, situs resmi Pemprov Sulut, Sulteng, Sulbar, Sultra |
 | Kepolisian | `https://tribratanews.polri.go.id` dan subdomain Polda (rilis resmi) |
@@ -28,20 +28,33 @@ Tambahkan sumber baru yang terbukti berguna.
 | Kementerian | situs resmi kementerian terkait (siaran pers, regulasi) |
 | Pengadaan | LPSE dan SiRUP (paket dan nilai pengadaan pemerintah daerah) |
 | Kampus | laman resmi universitas (Unhas, UNM, dll.) untuk kabar tentang kampus itu sendiri |
+| Sepak bola | `https://ileague.id` (operator liga): klasemen `/table/index/BRI_SUPER_LEAGUE_2026-27`, halaman klub berisi hasil dan jadwal, laporan pertandingan |
+| Lelang negara | `https://lelang.go.id` dan halaman lelang instansi (KPK, Kejaksaan, DJKN) |
 
-## Hanya untuk menemukan topik dan cek silang (jangan jadi bahan naskah)
+## Kanal resmi di media sosial
 
-- Google News RSS: `https://news.google.com/rss/search?q=<kata kunci>+when:1d&hl=id&gl=ID&ceid=ID:id`.
-  Judul dan nama media cukup untuk mengetahui topik; tautannya tersandi.
-- Indeks portal: `news.detik.com/indeks`, `nasional.kompas.com`, `makassar.kompas.com`,
-  `cnnindonesia.com/nasional/indeks/3`. tribunnews, fajar.co.id, dan tempo biasanya menolak (403).
-- ANTARA: jangan diambil secara otomatis (melarang perayapan AI tanpa izin tertulis). Kalau perlu,
-  cukup tautkan.
+Akun media sosial resmi instansi (Humas Pemprov Sulsel, Pemkot Makassar, Polda Sulsel, Kementerian, BMKG,
+Basarnas) sah sebagai sumber primer untuk pernyataan dan foto instansi itu sendiri. Pastikan akunnya resmi:
+ditautkan dari situs .go.id instansi atau terverifikasi. Kutip isi unggahan persis dan tautkan unggahannya.
+Video konferensi pers di kanal YouTube resmi juga sah; tulis menit kutipan di catatan fakta.
+
+## Hanya untuk menemukan topik dan verifikasi (tidak pernah dikutip atau ditautkan)
+
+- `scripts/rss.py` membaca RSS 20 portal di `rss-portal.txt` dan mengelompokkan judul menurut peristiwa.
+  Jumlah portal yang memberitakan menunjukkan seberapa panas topiknya. Tambahkan `--google "kata kunci"` untuk
+  Google News.
+- Laporan portal boleh dibaca untuk memastikan peristiwanya nyata (minimal dua media berbeda) dan untuk
+  menemukan dokumen atau kanal resmi yang menjadi sumbernya. Teks portal yang dibaca disimpan dan diikutkan ke
+  `cek_kemiripan.py`, tetapi tidak diikutkan ke `cek_fakta.py` dan tidak ditautkan di naskah.
+- ANTARA melarang pengambilan otomatis oleh AI tanpa izin tertulis. Jangan mengambil halamannya.
 
 ## Kapan topik dilewati
 
-- Tidak ada satu pun sumber primer yang bisa dibuka (mis. kejadian kriminal yang hanya diberitakan
-  portal, dengan kutipan polisi hasil wawancara wartawan media itu). Catat sebagai tugas wartawan:
-  siapa yang perlu dikonfirmasi (Humas Polrestabes Makassar, Humas Pemkot, dll.).
-- Sumber primernya hanya bisa diparafrasekan tanpa nilai tambah (rilis seremonial). Lebih baik
-  tidak ditulis.
+- Tidak ada satu pun sumber primer yang bisa dibuka (misalnya kejadian kriminal yang hanya diberitakan portal,
+  dengan kutipan polisi hasil wawancara wartawan media itu). Catat sebagai tugas wartawan: siapa yang perlu
+  dikonfirmasi (Humas Polrestabes Makassar, Humas Pemkot, dan seterusnya).
+- Fakta pentingnya hanya ada di laporan media lain. Fakta seperti itu tidak boleh disamarkan menjadi fakta
+  kita sendiri. UU Hak Cipta Pasal 43 huruf c hanya membolehkan pengambilan berita aktual dari media lain bila
+  sumbernya disebutkan lengkap, dan aturan redaksi ini tidak menautkan media lain. Jadi faktanya dibuang atau
+  topiknya dilewati.
+- Sumber primernya hanya bisa diparafrasekan tanpa nilai tambah (rilis seremonial). Lebih baik tidak ditulis.

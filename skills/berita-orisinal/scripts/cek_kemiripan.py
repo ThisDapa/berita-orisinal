@@ -1,15 +1,20 @@
 """Uji kemiripan naskah dengan teks sumber (artikel portal yang dipakai sebagai petunjuk, atau siaran pers).
 
-Pemakaian: python3 -I cek_kemiripan.py naskah.json sumber1.txt [sumber2.txt ...]
+Pemakaian: python3 -I cek_kemiripan.py draf.json sumber1.txt [sumber2.txt ...]
 Gagal (exit 1) bila terhadap salah satu sumber: trigram yang sama > 15 persen, atau ada kalimat
 (>= 6 kata) yang separuh trigramnya ada di sumber. Blok kutipan (quote) tidak dihitung karena kutipan
 resmi memang harus sama persis.
-Sebagai acuan: tulisan ulang (parafrase) portal lain biasanya sekitar 16 persen trigram dan sampai 50 persen
+Sebagai acuan: berita tulis ulang lama di situs ini rata-rata 16 persen trigram dan sampai 50 persen
 kalimat terangkat; naskah dari sumber primer yang ditulis sendiri biasanya di bawah 10 persen dan 0 kalimat.
 """
 import json
+import os
 import re
 import sys
+
+# -I tidak memasukkan folder skrip ke sys.path; stempel.py ada di folder yang sama (bukan folder unduhan).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stempel import catat_lolos  # noqa: E402
 
 BATAS_TRIGRAM = 0.15
 BATAS_KALIMAT = 0.5
@@ -54,4 +59,5 @@ for a in drafts:
         print(f"{a.get('slug')} vs {path}: trigram sama {rasio * 100:.0f}% | kalimat terangkat {len(terangkat)} | {'GAGAL' if buruk else 'lolos'}")
         for k in terangkat[:5]:
             print('   ~ ' + k[:160])
+catat_lolos(sys.argv[1], 'kemiripan', not gagal)
 sys.exit(1 if gagal else 0)

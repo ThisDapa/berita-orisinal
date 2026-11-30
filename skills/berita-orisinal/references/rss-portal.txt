@@ -1,0 +1,25 @@
+# Feed RSS portal berita untuk MENEMUKAN topik panas dan menguji bahwa sebuah peristiwa memang diberitakan banyak media.
+# Isi feed tidak dikutip dan tidak dijadikan bahan naskah. Format: nama|url|cakupan (nasional atau sulsel).
+# Semua alamat diuji 30 November 2026: status 200, RSS valid, berisi berita 24 jam terakhir.
+# Tidak dimasukkan: ANTARA (melarang perayapan AI tanpa izin tertulis), Kompas (RSS publiknya meminta kunci API),
+# Bisnis, Media Indonesia, Tirto (403), Suara, Merdeka, IDN Times, Jawa Pos (tidak menyediakan RSS publik).
+detikNews|https://news.detik.com/rss|nasional
+detikSulsel|https://www.detik.com/sulsel/rss|sulsel
+CNN Indonesia|https://www.cnnindonesia.com/rss|nasional
+CNBC Indonesia|https://www.cnbcindonesia.com/news/rss|nasional
+Tempo|https://rss.tempo.co/nasional|nasional
+Republika|https://www.republika.co.id/rss|nasional
+Okezone|https://sindikasi.okezone.com/index.php/rss/1/RSS2.0|nasional
+Sindonews|https://www.sindonews.com/feed|nasional
+Liputan6|https://feed.liputan6.com/rss/news|nasional
+Tribunnews|https://www.tribunnews.com/rss|nasional
+JPNN|https://www.jpnn.com/index.php?mib=rss|nasional
+Kumparan|https://lapi.kumparan.com/v2.0/rss/|nasional
+Viva|https://www.viva.co.id/get/all|nasional
+Katadata|https://katadata.co.id/rss|nasional
+iNews|https://www.inews.id/feed|nasional
+Tribun Timur|https://makassar.tribunnews.com/rss|sulsel
+Fajar|https://fajar.co.id/feed/|sulsel
+Rakyatku|https://rakyatku.com/feed|sulsel
+Makassar Terkini|https://makassar.terkini.id/feed/|sulsel
+Herald Sulsel|https://herald.id/feed/|sulsel
