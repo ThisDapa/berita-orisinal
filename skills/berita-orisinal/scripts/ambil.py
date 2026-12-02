@@ -1,7 +1,7 @@
 """Unduh satu halaman sumber ke folder kerja dan simpan teksnya, siap untuk cek_kemiripan.py dan cek_fakta.py.
 
 Pemakaian (dari root repo):
-  python3 -I scripts/ambil.py <url> <nama> [--folder storage/redaksi-YYYY-MM-DD]
+  python3 -I scripts/ambil.py <url> <nama> [--folder kerja/YYYY-MM-DD]
   python3 -I scripts/ambil.py --uji
 
 Hasil:
@@ -131,7 +131,7 @@ if __name__ == '__main__':
     if '--folder' in sys.argv:
         arg.remove(folder)
     if len(arg) != 2:
-        sys.exit('pemakaian: ambil.py <url> <nama> [--folder storage/redaksi-YYYY-MM-DD]')
+        sys.exit('pemakaian: ambil.py <url> <nama> [--folder kerja/YYYY-MM-DD]')
     try:
         path, n = ambil(arg[0], arg[1], folder)
     except Exception as e:  # pesan singkat untuk penulis; tidak ada berkas setengah jadi

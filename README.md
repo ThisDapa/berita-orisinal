@@ -26,6 +26,7 @@ Bisa dipakai di Claude Code, Codex, Cursor, dan agen lain yang didukung CLI `ski
 | --- | --- |
 | `skills/berita-orisinal/SKILL.md` | Alur kerja: cari topik, pastikan nyata, ambil fakta, tambah nilai, tulis, cek |
 | `scripts/rss.py` | Topik panas dari RSS 20 portal per peristiwa; `--arsip` menandai topik yang sudah tayang; `--primer` mencari rilis resmi di domain go.id |
+| `scripts/sosmed.py` | Media sosial akun resmi: unggahan terbaru, pencarian (YouTube tanpa login; X, Instagram, Facebook lewat Agent-Reach), dan foto dengan gerbang lisensi |
 | `scripts/ambil.py` | Unduh sumber dan simpan teksnya (termasuk situs JavaScript dan JSON), awalan `portal-` untuk portal berita |
 | `scripts/teks.py` | Ambil teks paragraf dari berkas HTML yang sudah ada di disk |
 | `scripts/cek_naskah.mjs` + `scripts/gaya.mjs` | Kolom wajib, tautan, dan aturan gaya bahasa |
@@ -36,6 +37,7 @@ Bisa dipakai di Claude Code, Codex, Cursor, dan agen lain yang didukung CLI `ski
 | `references/blok.md` | Fungsi tiap blok (subjudul, daftar, kutipan, gambar, embed, Baca Juga) dan pola susunan per jenis berita |
 | `references/foto.md` | Sumber foto yang sah, termasuk akun resmi di media sosial dan izin pengunggah |
 | `references/rss-portal.txt` | Daftar RSS 20 portal yang sudah diuji |
+| `references/akun-resmi.txt` | Akun media sosial resmi yang ditautkan dari situs lembaganya, beserta jenisnya untuk gerbang lisensi foto |
 | `references/media-lain.txt` | Domain portal berita yang tidak boleh ditautkan atau dijadikan sumber fakta |
 | `PROMPT.md` | Prompt siap pakai, termasuk berita panas harian minimal 8 berita |
 | `contoh/` | Naskah contoh yang lolos ketiga pemeriksa, beserta teks sumber dan hitungannya |

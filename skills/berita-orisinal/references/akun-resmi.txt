@@ -1,0 +1,60 @@
+# Akun media sosial resmi, dipakai sosmed.py untuk memantau unggahan dan menentukan foto yang boleh dipakai.
+# Format: platform|akun|lembaga|jenis|bukti
+#   platform : youtube, x, instagram, facebook, tiktok
+#   akun     : nama pengguna tanpa @ (YouTube: @handle, channel/UC..., user/..., atau c/...)
+#   jenis    : pemerintah     -> foto boleh dipakai dengan kredit (UU 28/2014 Pasal 43 huruf b)
+#              lembaga-negara -> foto rilis untuk publik boleh dipakai dengan kredit
+#              lembaga        -> kampus, klub, BUMN, perusahaan: unggahannya sumber pernyataan, fotonya butuh izin
+#   bukti    : halaman resmi yang menautkan akun itu (diperiksa 2 Desember 2026)
+# Hanya tambahkan akun yang ditautkan dari situs resmi lembaganya. Jangan menebak nama akun.
+youtube|@sulselprov_|Pemprov Sulsel|pemerintah|https://sulselprov.go.id/
+instagram|sulselprov|Pemprov Sulsel|pemerintah|https://sulselprov.go.id/
+tiktok|sulselprov|Pemprov Sulsel|pemerintah|https://sulselprov.go.id/
+youtube|@ppidsulsel|PPID Sulsel|pemerintah|https://ppid.sulselprov.go.id/
+instagram|ppidsulsel|PPID Sulsel|pemerintah|https://ppid.sulselprov.go.id/
+x|ppidsulsel|PPID Sulsel|pemerintah|https://ppid.sulselprov.go.id/
+youtube|@KEJAKSAANTINGGISULAWESISELATAN|Kejati Sulsel|pemerintah|https://kejati-sulawesiselatan.kejaksaan.go.id/
+instagram|kejati_sulsel|Kejati Sulsel|pemerintah|https://kejati-sulawesiselatan.kejaksaan.go.id/
+x|ktsulsel|Kejati Sulsel|pemerintah|https://kejati-sulawesiselatan.kejaksaan.go.id/
+tiktok|ktsulsel|Kejati Sulsel|pemerintah|https://kejati-sulawesiselatan.kejaksaan.go.id/
+facebook|kejatisulsel|Kejati Sulsel|pemerintah|https://kejati-sulawesiselatan.kejaksaan.go.id/
+youtube|channel/UCYgKRVcvE2rKa2hrWrHc1Ww|KPU Sulsel|lembaga-negara|https://sulsel.kpu.go.id/
+instagram|kpusulsel|KPU Sulsel|lembaga-negara|https://sulsel.kpu.go.id/
+x|kpu_sulsel|KPU Sulsel|lembaga-negara|https://sulsel.kpu.go.id/
+youtube|channel/UCs-1JLKHaqkxSvCqJiFd1eA|KPK|lembaga-negara|https://www.kpk.go.id/id/ruang-informasi/berita
+instagram|official.kpk|KPK|lembaga-negara|https://www.kpk.go.id/id/ruang-informasi/berita
+x|KPK_RI|KPK|lembaga-negara|https://www.kpk.go.id/id/ruang-informasi/berita
+facebook|KomisiPemberantasanKorupsi|KPK|lembaga-negara|https://www.kpk.go.id/id/ruang-informasi/berita
+tiktok|kpk_ri|KPK|lembaga-negara|https://www.kpk.go.id/id/ruang-informasi/berita
+youtube|channel/UCUZIgAVuVq_YEUeOAxwrlTQ|Kemensetneg|pemerintah|https://www.setneg.go.id/
+instagram|kemensetneg.ri|Kemensetneg|pemerintah|https://www.setneg.go.id/
+x|kemensetnegri|Kemensetneg|pemerintah|https://www.setneg.go.id/
+youtube|infoBMKG|BMKG|pemerintah|https://www.bmkg.go.id/
+instagram|infoBMKG|BMKG|pemerintah|https://www.bmkg.go.id/
+x|infoBMKG|BMKG|pemerintah|https://www.bmkg.go.id/
+facebook|infoBMKG|BMKG|pemerintah|https://www.bmkg.go.id/
+instagram|sar_nasional|Basarnas|pemerintah|https://www.basarnas.go.id/
+facebook|Basarnas.Official|Basarnas|pemerintah|https://www.basarnas.go.id/
+tiktok|basarnasofficial|Basarnas|pemerintah|https://www.basarnas.go.id/
+youtube|user/BankIndonesiaChannel|Bank Indonesia|lembaga-negara|https://www.bi.go.id/
+instagram|bank_indonesia|Bank Indonesia|lembaga-negara|https://www.bi.go.id/
+x|bank_indonesia|Bank Indonesia|lembaga-negara|https://www.bi.go.id/
+youtube|channel/UCBqlmOSbHwfNECbKzFHlqGg|BKN|pemerintah|https://www.bkn.go.id/
+instagram|bkngoidofficial|BKN|pemerintah|https://www.bkn.go.id/
+x|bkngoid|BKN|pemerintah|https://www.bkn.go.id/
+youtube|@KementerianKesehatanRI|Kemenkes|pemerintah|https://www.kemkes.go.id/id/home
+instagram|kemenkes_ri|Kemenkes|pemerintah|https://www.kemkes.go.id/id/home
+x|KemenkesRI|Kemenkes|pemerintah|https://www.kemkes.go.id/id/home
+youtube|channel/UC3CgHc2kkkkuwZcXPGD_dtg|BPK|lembaga-negara|https://www.bpk.go.id/
+instagram|bpkriofficial|BPK|lembaga-negara|https://www.bpk.go.id/
+x|bpkri|BPK|lembaga-negara|https://www.bpk.go.id/
+youtube|channel/UCGN2GkxdRMcC1Iv1dy7KMrg|Indonesia Baik|pemerintah|https://indonesiabaik.id/
+instagram|indonesiabaik.id|Indonesia Baik|pemerintah|https://indonesiabaik.id/
+instagram|infopublik.id|InfoPublik|pemerintah|https://infopublik.id/
+x|InfoPublikIP|InfoPublik|pemerintah|https://infopublik.id/
+youtube|@UniversitasHasanuddin|Universitas Hasanuddin|lembaga|https://www.unhas.ac.id/
+instagram|hasanuddin_univ|Universitas Hasanuddin|lembaga|https://www.unhas.ac.id/
+x|hasanuddin_univ|Universitas Hasanuddin|lembaga|https://www.unhas.ac.id/
+youtube|@PSMMakassarOfficial|PSM Makassar|lembaga|https://www.psmmakassar.co.id/
+instagram|psm_makassar|PSM Makassar|lembaga|https://www.psmmakassar.co.id/
+tiktok|psm_makassar|PSM Makassar|lembaga|https://www.psmmakassar.co.id/

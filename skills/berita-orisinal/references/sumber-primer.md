@@ -69,10 +69,12 @@ instansinya, atau lewati topiknya.
 
 ## Kanal resmi di media sosial
 
-Akun media sosial resmi instansi (Humas Pemprov Sulsel, Pemkot Makassar, Polda Sulsel, Kementerian, BMKG,
-Basarnas) sah sebagai sumber primer untuk pernyataan dan foto instansi itu sendiri. Pastikan akunnya resmi:
-ditautkan dari situs .go.id instansi atau terverifikasi. Kutip isi unggahan persis dan tautkan unggahannya.
-Video konferensi pers di kanal YouTube resmi juga sah; tulis menit kutipan di catatan fakta.
+Akun media sosial resmi lembaga sah sebagai sumber primer untuk pernyataan dan foto lembaga itu sendiri.
+Daftarnya di `references/akun-resmi.txt`: hanya akun yang ditautkan dari situs resmi lembaganya dan masih
+berfungsi (contoh yang dibuang: tautan YouTube InfoPublik yang sudah 404, sedangkan nama mirip `@InfoPublik`
+ternyata milik pihak lain). Pantau dengan `sosmed.py terbaru`, cari dengan `sosmed.py cari`, ambil foto dengan
+`sosmed.py foto`. Kutip isi unggahan persis dan tautkan unggahannya. Video konferensi pers di kanal resmi juga
+sah; catat menit kutipan di catatan fakta.
 
 ## Hanya untuk menemukan topik dan verifikasi (tidak pernah dikutip atau ditautkan)
 

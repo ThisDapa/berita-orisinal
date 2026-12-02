@@ -34,7 +34,7 @@ Cipta (salinan BPK, halaman 20):
 5. **Unggahan warga di media sosial**, hanya dengan izin tertulis pengunggah. Langkahnya:
    - temukan unggahan aslinya, bukan unggahan ulang;
    - minta izin lewat pesan langsung atau email (templat di bawah); pesan dikirim oleh redaksi, bukan oleh AI;
-   - simpan tangkapan layar jawaban izin di `storage/izin-foto/` dengan nama berkas sesuai slug berita;
+   - simpan tangkapan layar jawaban izin di `izin-foto/` dengan nama berkas sesuai slug berita;
    - kredit sesuai permintaan pengunggah, misalnya "Dok. Andi Rahman/Instagram @andirahman";
    - sebelum izin tertulis ada, foto tidak boleh dipakai. Pakai foto pilihan 2 sampai 4.
 
@@ -47,16 +47,54 @@ Cipta (salinan BPK, halaman 20):
 - Wajah orang yang baru terlapor atau tersangka dari unggahan warga.
 - Foto lama yang disajikan seolah-olah foto peristiwa hari ini.
 
-## Mencari foto di media sosial
+## Mengambil foto: sosmed.py foto
 
-- **Agent Reach** (https://github.com/Panniantong/agent-reach, MIT) bisa mencari dan membaca unggahan publik
-  X, Instagram, Facebook, YouTube, dan Reddit. Programnya harus dipasang dulu oleh pemilik komputer, dan
-  pemasangan itu memakai ulang login media sosial di Chrome. Dengan Agent Reach, cari unggahan akun resmi
-  instansi (pilihan 2) atau temukan pengunggah asli untuk dimintai izin (pilihan 5). Jangan memakai akun
-  utama pemilik media. Hentikan pencarian bila platform meminta verifikasi.
-- Tanpa Agent Reach: buka situs resmi instansi. Hampir semua instansi menautkan akun media sosial resminya di
-  sana, dan siaran pers di situs biasanya memuat foto yang sama.
-- Periksa tanggal unggahan dan isi foto sebelum dipakai. Buka fotonya dan lihat sendiri.
+Satu perintah untuk semua sumber resmi. Perintah ini menolak sumber yang tidak sah, menyimpan foto di
+`<folder>/foto/<nama>.jpg` beserta catatan asal `<foto>.asal.json`, dan mencetak saran caption dan kredit.
+
+```bash
+S=scripts/sosmed.py
+python3 -I $S foto <alamat-halaman-siaran-pers.go.id> <nama> --folder kerja/YYYY-MM-DD
+python3 -I $S foto <alamat-unggahan-instagram-x-facebook-tiktok> <nama> --folder kerja/YYYY-MM-DD
+python3 -I $S foto <alamat-video-youtube> <nama> --folder kerja/YYYY-MM-DD
+python3 -I $S foto <alamat-unggahan> <nama> --folder ... --izin izin-foto/<slug>.png
+python3 -I $S foto <alamat-unggahan> <nama> --folder ... --berkas foto-yang-sudah-diunduh.jpg --akun <akun>
+```
+
+Urutan yang dianjurkan:
+
+1. **Halaman siaran pers di situs .go.id.** Paling sering berisi foto peristiwa yang asli (pejabat memberi
+   keterangan, lokasi proyek, barang bukti). Foto diambil dari `og:image` halaman itu. Ditolak bila keterangan
+   fotonya menyebut media lain atau kantor berita, atau lebarnya di bawah 600 piksel.
+2. **Unggahan akun resmi di Instagram, X, Facebook, atau TikTok** (daftar di `references/akun-resmi.txt`).
+   Butuh Agent-Reach yang dipasang dan di-login-kan pemilik komputer. Bila gambar tidak terbaca otomatis,
+   unduh manual lalu pakai `--berkas` dan `--akun`.
+3. **Video YouTube kanal resmi.** Thumbnail kanal resmi hampir selalu kartu judul bergrafis, bukan foto
+   peristiwa, jadi jarang layak jadi foto utama. Video resmi lebih berguna sebagai blok embed dan sumber
+   kutipan.
+4. **Unggahan akun lain** (warga, komunitas, akun berjenis `lembaga` seperti kampus atau klub): hanya dengan
+   `--izin` yang menunjuk bukti izin tertulis pengunggah.
+
+Gerbang lisensinya: akun berjenis `pemerintah` dan `lembaga-negara` serta situs .go.id boleh dipakai dengan
+kredit (Pasal 43 huruf b). Selain itu wajib izin. `cek_naskah.mjs` menolak foto berkredit media sosial yang tidak
+punya catatan asal. Setelah mengunduh, **lihat fotonya**: foto utama harus foto nyata yang relevan, bukan grafis,
+poster, atau kartu judul, dan caption harus menjelaskan isi gambar sebenarnya.
+
+## Agent-Reach untuk X, Instagram, dan Facebook
+
+Agent Reach (https://github.com/Panniantong/agent-reach, lisensi MIT) membaca unggahan publik X, Instagram,
+Facebook, YouTube, dan Reddit lewat browser khususnya. Program ini harus dipasang pemilik komputer sendiri,
+karena memasang skill ke folder konfigurasi AI dan memakai ulang login media sosial:
+
+```bash
+uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+agent-reach setup
+agent-reach add twitter && agent-reach add instagram && agent-reach add facebook
+agent-reach login twitter      # pemilik login sendiri di jendela yang terbuka; pakai akun cadangan
+```
+
+Aturan memakainya: hanya membaca, tidak pernah login atas nama pemilik, tidak meminta kata sandi, dan berhenti
+bila platform meminta verifikasi (PLATFORM_BLOCKED, RATE_LIMITED, NEED_LOGIN). Jangan memakai akun utama.
 
 ## Templat permintaan izin
 

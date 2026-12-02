@@ -1,6 +1,6 @@
 ---
 name: berita-orisinal
-description: Menulis berita berbahasa Indonesia yang orisinal dari sumber primer (rilis dan dokumen instansi, data terbuka BMKG, BPS, BI, kanal resmi), dengan bahasa newsroom yang natural, cek fakta otomatis terhadap teks sumber, dan pemeriksaan kemiripan agar tidak menjadi tulisan ulang media lain. Pakai saat diminta mencari berita panas, menulis atau menambah berita untuk portal berita, mengisi kuota berita harian, atau membuat konten berita yang harus memenuhi kebijakan Google AdSense, walaupun permintaannya tidak menyebut "orisinal".
+description: Menulis berita berbahasa Indonesia yang orisinal dari sumber primer (rilis dan dokumen instansi, data terbuka BMKG, BPS, BI, serta media sosial akun resmi di YouTube, Instagram, X, dan Facebook), lengkap dengan foto resmi yang sah dipakai, dengan bahasa newsroom yang natural, cek fakta otomatis terhadap teks sumber, dan pemeriksaan kemiripan agar tidak menjadi tulisan ulang media lain. Pakai saat diminta mencari berita panas (termasuk lewat media sosial), mencari foto berita, menulis atau menambah berita untuk portal berita, mengisi kuota berita harian, atau membuat konten berita yang harus memenuhi kebijakan Google AdSense, walaupun permintaannya tidak menyebut "orisinal".
 ---
 
 # Berita Orisinal dari Sumber Primer
@@ -44,6 +44,24 @@ ada di `references/sumber-primer.md`. Kalau tidak ada sumber primer, lewati topi
 Kualitas di atas kuota. Jangan mengisi target jumlah dengan parafrase, fakta karangan, atau satu peristiwa
 yang dipecah menjadi beberapa berita tipis.
 
+## 1b. Pantau media sosial akun resmi
+
+Banyak berita panas pertama muncul di kanal resmi lembaga: konferensi pers di YouTube, unggahan Instagram
+humas, utas X. `references/akun-resmi.txt` mendaftar akun yang ditautkan dari situs resmi lembaganya (contoh
+untuk Sulawesi Selatan dan lembaga nasional; tambahkan akun wilayah Anda dengan cara yang sama).
+
+```bash
+python3 -I scripts/sosmed.py terbaru --jam 48                      # video terbaru semua kanal YouTube resmi (RSS)
+python3 -I scripts/sosmed.py terbaru --jam 48 --lembaga "Kejati"   # ditambah X dan Instagram lembaga itu
+python3 -I scripts/sosmed.py cari "kata kunci" --platform x        # pencarian media sosial
+```
+
+Tanpa Agent-Reach, YouTube kanal resmi tetap terpantau lewat RSS. X, Instagram, Facebook, dan pencarian penuh
+butuh Agent Reach (https://github.com/Panniantong/agent-reach) yang dipasang dan di-login-kan pemilik komputer
+sendiri; lihat `references/foto.md`. Unggahan akun resmi adalah sumber primer untuk pernyataan lembaga itu
+(kutip persis, tautkan unggahannya). Unggahan akun lain hanya petunjuk topik. Simpan teks unggahan yang dipakai
+ke `src/` agar `cek_fakta.py` bisa mencocokkannya.
+
 ## 2. Pastikan peristiwanya nyata
 
 Peristiwa harus dilaporkan minimal dua media berbeda dan punya sumber primer yang bisa dibuka. Bila media
@@ -83,9 +101,12 @@ klise khas tulisan mesin. Atribusi ke dokumen dan tautan hanya ke sumber primer.
 
 ## 6. Foto
 
-Baca `references/foto.md`: foto sendiri, foto resmi instansi pemerintah (situs atau akun media sosial
-resminya, Pasal 43 huruf b), foto rilis lembaga, Wikimedia Commons berlisensi bebas, lalu unggahan warga
-hanya dengan izin tertulis. Foto media lain dan Google Images tidak pernah dipakai.
+Baca `references/foto.md`. Ambil foto dengan `sosmed.py foto <alamat> <nama> --folder <folder>`, yang menolak
+sumber tidak sah dan menyimpan catatan asal di samping fotonya. Sumber terbaik adalah halaman siaran pers situs
+.go.id (foto peristiwa yang asli), lalu unggahan Instagram, X, atau Facebook akun resmi. Thumbnail YouTube kanal
+resmi biasanya kartu judul bergrafis, jadi jarang layak jadi foto utama. Unggahan akun lain hanya dengan izin
+tertulis (`--izin`). Foto media lain dan Google Images tidak pernah dipakai. Lihat sendiri fotonya sebelum
+menulis caption.
 
 ## 7. Cek fakta dan periksa (gerbang sebelum diserahkan)
 

@@ -42,7 +42,7 @@ lokal atau jalur foto di CMS Anda, lalu `caption`, `credit`, `alt`.
 
 **Embed.** Hanya dari akun atau kanal resmi pihak yang diberitakan: kanal YouTube Sekretariat Presiden, DPR,
 MPR, Polri, BMKG, Pemprov, klub, atau akun resmi instansi di X, Instagram, TikTok, Facebook, dan Threads.
-Bukan kanal media lain. Menyematkan berarti kontennya tetap dimuat dari platform aslinya, jadi tidak menyalin
+Bukan kanal media lain. Kandidatnya bisa dicari dengan `sosmed.py terbaru` (video terbaru semua kanal YouTube resmi). Menyematkan berarti kontennya tetap dimuat dari platform aslinya, jadi tidak menyalin
 berkas. Pastikan video atau unggahan itu memang tentang peristiwa yang diberitakan. Judul dan pemilik video
 YouTube bisa dicek tanpa kunci API lewat
 `https://www.youtube.com/oembed?url=<alamat video>&format=json` (lihat `title` dan `author_name`). Taruh embed

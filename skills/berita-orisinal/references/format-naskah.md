@@ -40,7 +40,8 @@ semua sumber yang dibaca), `hitungan.txt` (keluaran Python dari semua hitungan),
 }
 ```
 
-- `image` berisi jalur foto (berkas lokal atau jalur di CMS Anda). `image_commons_url` dipakai untuk
+- `image` berisi jalur foto (berkas lokal atau jalur di CMS Anda), misalnya `foto/<nama>.jpg` hasil `sosmed.py foto`.
+  Foto berkredit media sosial wajib punya `<foto>.asal.json`. `image_commons_url` dipakai untuk
   mengusulkan foto Commons yang belum diunduh. Isi salah satu.
 - `sensitif: true` untuk tuduhan pidana yang belum didukung dokumen resmi, isu anak, atau angka yang sumbernya
   saling berbeda. Naskah seperti ini dibaca redaktur sebelum terbit.

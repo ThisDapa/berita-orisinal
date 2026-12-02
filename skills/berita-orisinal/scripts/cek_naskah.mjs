@@ -2,7 +2,8 @@
 // Pemakaian: node cek_naskah.mjs naskah.json [--rubrik "Nasional,Daerah,..."]
 // naskah.json berisi satu objek berita atau array berita (format: references/format-naskah.md). Exit 1 bila ada masalah.
 // Bila semua lolos, hasilnya dicatat di <naskah>.lolos.json bersama hasil cek_kemiripan.py dan cek_fakta.py.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, isAbsolute, resolve } from 'node:path';
 import { periksaGaya, saranBlok } from './gaya.mjs';
 import { catatLolos } from './stempel.mjs';
 
@@ -36,6 +37,16 @@ const isUrl = (u) => {
 };
 
 const input = JSON.parse(readFileSync(file, 'utf8'));
+const dirNaskah = dirname(resolve(file));
+// Foto berkredit media sosial wajib punya catatan asal dari sosmed.py foto (akun resmi atau izin tertulis).
+const asalFoto = (src, credit) => {
+  if (!src || /^(\/|https?:)/.test(src) || !/\b(youtube|instagram|twitter|facebook|tiktok|threads)\b|\(@/i.test(credit || ''))
+    return [];
+  const p = isAbsolute(src) ? src : resolve(dirNaskah, src);
+  if (!existsSync(p + '.asal.json')) return [`foto ${src} berkredit media sosial tanpa catatan asal; ambil lewat sosmed.py foto`];
+  const { dasar } = JSON.parse(readFileSync(p + '.asal.json', 'utf8'));
+  return ['resmi', 'izin'].includes(dasar) ? [] : [`foto ${src}: dasar pemakaian "${dasar}" tidak sah`];
+};
 let total = 0;
 for (const a of Array.isArray(input) ? input : [input]) {
   const text = JSON.stringify(a);
@@ -71,7 +82,10 @@ for (const a of Array.isArray(input) ? input : [input]) {
   const bad = [
     ...rules.filter(([, ok]) => !ok).map(([k]) => k),
     ...links.filter((u) => !isUrl(u)).map((u) => 'tautan bukan https dengan domain lengkap: ' + u),
-    ...periksaGaya(a)
+    ...periksaGaya(a),
+    ...[{ src: a.image, credit: a.credit }, ...(a.blocks || []).filter((b) => b.t === 'image')].flatMap((x) =>
+      asalFoto(x.src, x.credit)
+    )
   ];
   total += bad.length;
   console.log(`${a.slug} | ${links.length} tautan | ${bad.length ? 'MASALAH:' : 'lolos'}`);
