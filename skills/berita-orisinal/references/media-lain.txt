@@ -1,0 +1,43 @@
+# Domain portal berita dan kantor berita. Naskah tidak menautkan domain ini (gaya.mjs), dan ambil.py
+# memberi awalan portal- pada teksnya supaya hanya dipakai untuk cek kemiripan, bukan sebagai sumber fakta.
+# Subdomain ikut tercakup (news.detik.com termasuk detik.com).
+detik.com
+kompas.com
+kompas.id
+kompas.tv
+kompasiana.com
+cnnindonesia.com
+cnbcindonesia.com
+tempo.co
+tribunnews.com
+liputan6.com
+okezone.com
+sindonews.com
+republika.co.id
+jpnn.com
+kumparan.com
+viva.co.id
+fajar.co.id
+antaranews.com
+idntimes.com
+suara.com
+merdeka.com
+inews.id
+katadata.co.id
+bisnis.com
+kontan.co.id
+mediaindonesia.com
+jawapos.com
+rakyatku.com
+terkini.id
+herald.id
+tirto.id
+beritasatu.com
+metrotvnews.com
+tvonenews.com
+rri.co.id
+tvrinews.com
+mediasulsel.com
+news.google.com
+msn.com
+yahoo.com

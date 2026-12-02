@@ -25,16 +25,21 @@ Bisa dipakai di Claude Code, Codex, Cursor, dan agen lain yang didukung CLI `ski
 | Berkas | Fungsi |
 | --- | --- |
 | `skills/berita-orisinal/SKILL.md` | Alur kerja: cari topik, pastikan nyata, ambil fakta, tambah nilai, tulis, cek |
-| `scripts/rss.py` | Topik panas dari RSS 20 portal, dikelompokkan per peristiwa dan diurutkan menurut jumlah portal |
-| `scripts/teks.py` | Ambil teks paragraf dari halaman HTML sumber |
+| `scripts/rss.py` | Topik panas dari RSS 20 portal per peristiwa; `--arsip` menandai topik yang sudah tayang; `--primer` mencari rilis resmi di domain go.id |
+| `scripts/ambil.py` | Unduh sumber dan simpan teksnya (termasuk situs JavaScript dan JSON), awalan `portal-` untuk portal berita |
+| `scripts/teks.py` | Ambil teks paragraf dari berkas HTML yang sudah ada di disk |
 | `scripts/cek_naskah.mjs` + `scripts/gaya.mjs` | Kolom wajib, tautan, dan aturan gaya bahasa |
 | `scripts/cek_kemiripan.py` | Kemiripan trigram dan kalimat terangkat terhadap setiap teks yang dibaca |
-| `scripts/cek_fakta.py` | Angka, kutipan, tanggal, nama hari, dan tautan terhadap sumber primer dan hitungan |
+| `scripts/cek_fakta.py` | Angka, kutipan dan narasumbernya, tanggal, nama hari, dan tautan terhadap sumber primer dan hitungan |
 | `scripts/stempel.mjs`, `scripts/stempel.py` | Catatan lolos pemeriksaan berbasis sidik isi naskah |
 | `references/gaya-bahasa.md` | Panduan gaya bahasa redaksi berbahasa Indonesia |
 | `references/blok.md` | Fungsi tiap blok (subjudul, daftar, kutipan, gambar, embed, Baca Juga) dan pola susunan per jenis berita |
 | `references/foto.md` | Sumber foto yang sah, termasuk akun resmi di media sosial dan izin pengunggah |
 | `references/rss-portal.txt` | Daftar RSS 20 portal yang sudah diuji |
+| `references/media-lain.txt` | Domain portal berita yang tidak boleh ditautkan atau dijadikan sumber fakta |
+| `PROMPT.md` | Prompt siap pakai, termasuk berita panas harian minimal 8 berita |
+| `contoh/` | Naskah contoh yang lolos ketiga pemeriksa, beserta teks sumber dan hitungannya |
+| `uji.sh` | Uji mandiri semua skrip dan contoh naskah, tanpa jaringan |
 | `references/sumber-primer.md` | Daftar sumber primer di Indonesia |
 | `references/format-naskah.md` | Format JSON naskah |
 
@@ -42,10 +47,12 @@ Bisa dipakai di Claude Code, Codex, Cursor, dan agen lain yang didukung CLI `ski
 
 ```bash
 python3 -I skills/berita-orisinal/scripts/rss.py --teratas 20
+python3 -I skills/berita-orisinal/scripts/rss.py --primer "bibit nanas"
+python3 -I skills/berita-orisinal/scripts/ambil.py https://instansi.go.id/berita/x rilis-x --folder kerja
 node skills/berita-orisinal/scripts/cek_naskah.mjs naskah.json
 python3 -I skills/berita-orisinal/scripts/cek_kemiripan.py naskah.json src/*.txt
 python3 -I skills/berita-orisinal/scripts/cek_fakta.py naskah.json src/rilis.txt hitungan.txt
-python3 -I skills/berita-orisinal/scripts/cek_fakta.py --uji
+./uji.sh
 ```
 
 Butuh Node.js 18 atau lebih baru dan Python 3. Tidak ada dependensi tambahan.

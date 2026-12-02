@@ -1,0 +1,5 @@
+porsi [73.1, 16.7, 6.7, 2.7] jumlah 14.87 sisa juta 130
+program 2025 miliar 42.39
+porsi properti 95.4 rata properti 8707409308.88889 rata bergerak 250327467.73333332
+gtr porsi 20.8 jumlah 410607978980 selisih 162000
+bea gtr 117300000.0 bea tanah 2052000000.0 tutup WITA 11:00

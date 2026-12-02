@@ -16,9 +16,9 @@ bukan seperti rangkuman mesin.
 
 ## 2. Struktur berita
 
-- **Judul** 60 hingga 90 karakter. Subjek, kata kerja aktif, dan angka atau fakta paling kuat. Tanpa tanda
+- **Judul** 60 hingga 90 karakter (pemeriksa menolak di bawah 50 atau di atas 100). Subjek, kata kerja aktif, dan angka atau fakta paling kuat. Tanpa tanda
   seru, tanpa kata pancingan (geger, viral, heboh, misteri, terungkap, ternyata).
-- **Lead** 25 hingga 45 kata, satu atau dua kalimat. Jawab apa yang terjadi dan mengapa penting. Masukkan angka
+- **Lead** 25 hingga 45 kata, satu atau dua kalimat (pemeriksa menolak di bawah 20 atau di atas 60). Jawab apa yang terjadi dan mengapa penting. Masukkan angka
   utama. Jangan membuka dengan latar belakang, tanggal, atau "Pemerintah Provinsi menyampaikan bahwa".
 - **Paragraf kedua** memberi atribusi dan konteks terdekat: siapa yang menyampaikan, kapan, di mana.
 - **Badan berita** mengikuti piramida terbalik. Tiap paragraf dua hingga empat kalimat dan satu gagasan.
@@ -60,6 +60,11 @@ menariknya, perlu dicatat, patut dicatat, menggarisbawahi, hal ini menunjukkan, 
 kesimpulannya, pada akhirnya, pada dasarnya, dengan demikian, tentu saja, dalam konteks ini, di era digital,
 lanskap, krusial, esensial, holistik, memainkan peran, bukti nyata, tidak dapat dipungkiri, seiring berjalannya
 waktu, membuka babak baru, angin segar, mari kita, simak selengkapnya, lebih dari sekadar.
+
+Waktu relatif juga ditolak: hari ini, kemarin, besok, lusa, tadi pagi, tadi malam, semalam. Berita tetap
+dibaca berhari-hari, jadi tulis nama hari dan tanggal ("Selasa (1/12/2026)"). Frasa yang menandakan bahan dari
+media lain ditolak: dilansir, melansir, dikutip dari, seperti diberitakan, informasi yang dihimpun, dari
+berbagai sumber.
 
 Selain itu:
 

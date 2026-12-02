@@ -31,6 +31,42 @@ Tambahkan sumber baru yang terbukti berguna.
 | Sepak bola | `https://ileague.id` (operator liga): klasemen `/table/index/BRI_SUPER_LEAGUE_2026-27`, halaman klub berisi hasil dan jadwal, laporan pertandingan |
 | Lelang negara | `https://lelang.go.id` dan halaman lelang instansi (KPK, Kejaksaan, DJKN) |
 
+## Cara cepat menemukan rilis resmi sebuah topik
+
+```bash
+python3 -I scripts/rss.py --primer "kata kunci"                      # semua go.id
+python3 -I scripts/rss.py --primer "kata kunci" --domain polri.go.id
+```
+
+Hasilnya judul, lembaga, dan domain halaman resmi dari tujuh hari terakhir (`--hari` untuk mengubahnya). Buka
+domain itu dan cari judulnya. Pakai kata kunci yang khas (nama orang, nama program, nomor perkara), bukan kata
+umum, karena kata umum memunculkan halaman yang tidak berkaitan.
+
+## Domain resmi yang teruji bisa diambil skrip (2 Desember 2026)
+
+| Lembaga | Domain |
+| --- | --- |
+| Kejati Sulsel | `https://kejati-sulawesiselatan.kejaksaan.go.id` (berita terbaru di beranda) |
+| Polri | `https://tribratanews.polri.go.id`, `https://portal.divhumas.polri.go.id` |
+| KPK | `https://www.kpk.go.id/id/ruang-informasi/berita` |
+| MPR | `https://www.mpr.go.id/berita` |
+| Bank Indonesia | `https://www.bi.go.id/id/publikasi/ruang-media/news-release/default.aspx` |
+| LPS | `https://lps.go.id` |
+| BMKG | `https://data.bmkg.go.id` (JSON), `https://www.bmkg.go.id` |
+| Pemprov Sulsel | `https://sulselprov.go.id/berita/<slug>` (ambil.py mengurus JavaScript-nya), `https://ppid.sulselprov.go.id` |
+| KPU Sulsel | `https://sulsel.kpu.go.id` |
+| Basarnas | `https://www.basarnas.go.id` |
+| BKN, Kemenkes, BPK | `https://www.bkn.go.id`, `https://www.kemkes.go.id`, `https://www.bpk.go.id` |
+| Unhas | `https://www.unhas.ac.id` |
+| Kanal informasi pemerintah | `https://indonesiabaik.id`, `https://infopublik.id` |
+| Liga sepak bola | `https://ileague.id` |
+| Lelang negara | `https://lelang.go.id` |
+
+Tidak bisa diambil skrip (Cloudflare, verifikasi bot, atau isi dimuat JavaScript): `makassarkota.go.id`,
+`sipp.pn-makassar.go.id`, `dpr.go.id`, `mkri.id`, `presidenri.go.id`, `kejaksaan.go.id`, dan halaman rilis
+`bps.go.id`. Jangan mencoba menembusnya. Cari rilis yang sama lewat `--primer`, kanal media sosial resmi
+instansinya, atau lewati topiknya.
+
 ## Kanal resmi di media sosial
 
 Akun media sosial resmi instansi (Humas Pemprov Sulsel, Pemkot Makassar, Polda Sulsel, Kementerian, BMKG,

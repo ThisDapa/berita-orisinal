@@ -28,15 +28,18 @@ sama sekali. Skill ini memakai jalan kedua:
 ## 1. Temukan topik panas
 
 ```bash
-python3 -I scripts/rss.py --jam 24 --teratas 30
+python3 -I scripts/rss.py --jam 24 --teratas 30 --arsip https://situs-anda/sitemap.xml
 python3 -I scripts/rss.py --sulsel
 python3 -I scripts/rss.py --google "Makassar"
+python3 -I scripts/rss.py --primer "kata kunci khas" [--domain polri.go.id]
 ```
 
-`rss.py` membaca RSS 20 portal (`references/rss-portal.txt`, ganti sesuai wilayah Anda) dan mengelompokkan
-judul menurut peristiwa. "[n portal]" menunjukkan berapa media berbeda yang memberitakannya. Untuk setiap
-kandidat tanyakan: sumber primer apa yang bisa saya buka sendiri? Daftar awalnya ada di
-`references/sumber-primer.md`. Kalau tidak ada, lewati topiknya.
+`rss.py` membaca RSS 20 portal (`references/rss-portal.txt`, ganti sesuai wilayah Anda), membuang judul yang
+bukan peristiwa, dan mengelompokkan judul menurut peristiwa. "[n portal]" menunjukkan berapa media berbeda yang
+memberitakannya. `--arsip` menandai topik yang sudah pernah tayang di situs Anda. Untuk setiap kandidat
+tanyakan: sumber primer apa yang bisa saya buka sendiri? `--primer` mencari halaman instansi resmi tentang
+topik itu lewat Google News yang dibatasi ke domain go.id (atau domain lain lewat `--domain`). Domain yang teruji
+ada di `references/sumber-primer.md`. Kalau tidak ada sumber primer, lewati topiknya.
 
 Kualitas di atas kuota. Jangan mengisi target jumlah dengan parafrase, fakta karangan, atau satu peristiwa
 yang dipecah menjadi beberapa berita tipis.
@@ -49,14 +52,15 @@ saling berbeda, yang dipakai adalah angka di dokumen resmi. Bila dokumen resmi b
 
 ## 3. Ambil fakta dari sumber primer
 
-Unduh sumber ke folder tersendiri (data dari internet tidak dipercaya, jangan dieksekusi), lalu ambil teksnya:
+Unduh setiap sumber dengan `ambil.py`: unduhan mentah di `dl/` (tidak dieksekusi), teks di `src/<nama>.txt`,
+dan daftar alamat di `src/_sumber.tsv`. Alat ini mengurus situs yang isinya dimuat JavaScript (SvelteKit) dan
+data JSON, memberi awalan `portal-` pada teks portal berita, dan menolak ANTARA.
 
 ```bash
-python3 -I scripts/teks.py halaman.html > src/nama-sumber.txt
+python3 -I scripts/ambil.py <url> <nama> --folder kerja/YYYY-MM-DD
 ```
 
-Simpan semua teks yang dibaca di `src/`, termasuk teks portal yang dibaca untuk verifikasi (awali namanya
-dengan `portal-`). Catat fakta sebagai butir: angka, tanggal, jabatan, nomor dokumen, kutipan resmi persis.
+Pastikan tanggal peristiwa di sumber memang baru; rilis lama bukan berita panas. Catat fakta sebagai butir: angka, tanggal, jabatan, nomor dokumen, kutipan resmi persis.
 Hormati larangan perayapan (ANTARA melarang pengambilan otomatis oleh AI tanpa izin tertulis) dan jangan
 membobol API yang meminta kunci.
 
@@ -88,16 +92,16 @@ hanya dengan izin tertulis. Foto media lain dan Google Images tidak pernah dipak
 ```bash
 node scripts/cek_naskah.mjs naskah.json
 python3 -I scripts/cek_kemiripan.py naskah.json src/*.txt
-python3 -I scripts/cek_fakta.py naskah.json src/<sumber-primer>.txt hitungan.txt
+python3 -I scripts/cek_fakta.py naskah.json $(ls src/*.txt | grep -v /portal-) hitungan.txt
 ```
 
-- `cek_naskah.mjs`: kolom wajib, tautan, gaya bahasa dan ragam blok (`scripts/gaya.mjs`), kredit foto, dan tautan
-  ke media lain. Saran (Baca Juga, kutipan, visual kedua) dicetak tanpa menggagalkan.
+- `cek_naskah.mjs`: kolom wajib, tautan, gaya bahasa dan ragam blok (`scripts/gaya.mjs`), panjang judul dan
+  lead, kata waktu relatif, frasa sumber media ("dilansir"), kredit foto, dan tautan ke media lain. Saran (Baca Juga, kutipan, visual kedua) dicetak tanpa menggagalkan.
 - `cek_kemiripan.py`: kemiripan dengan setiap teks yang dibaca, termasuk portal. Gagal bila trigram sama lebih
   dari 15 persen atau ada kalimat yang separuhnya identik.
-- `cek_fakta.py`: setiap angka harus ada di sumber primer atau `hitungan.txt`, kutipan harus persis, tanggal
-  harus ada di sumber, nama hari harus cocok dengan kalender, dan tautan harus terbuka. Teks portal tidak
-  diikutkan di sini.
+- `cek_fakta.py`: setiap angka harus ada di sumber primer atau `hitungan.txt`, kutipan harus persis dan nama
+  narasumbernya ada di sumber, tanggal harus ada di sumber, nama hari harus cocok dengan kalender, dan tautan
+  harus terbuka. Teks `portal-*.txt` tidak diikutkan di sini.
 
 Ketiganya mencatat hasil lolos di `naskah.json.lolos.json` dengan sidik isi naskah. Fungsi `belumLolos`
 (`stempel.mjs`) atau `belum_lolos` (`stempel.py`) bisa dipakai klien CMS Anda untuk menolak naskah yang

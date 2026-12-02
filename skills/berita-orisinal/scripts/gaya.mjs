@@ -1,5 +1,6 @@
 // Aturan gaya redaksi yang dipakai cek_naskah.mjs: tanda baca, kepadatan koma, frasa khas tulisan mesin, huruf tebal,
 // panjang naskah, dan tautan ke media lain. Kutipan resmi (blok quote) tidak diperiksa karena harus sama persis dengan sumbernya.
+import { readFileSync } from 'node:fs';
 
 // Frasa yang jarang dipakai redaktur manusia tetapi sangat sering muncul pada tulisan mesin berbahasa Indonesia.
 export const FRASA_MESIN = [
@@ -47,15 +48,18 @@ export const FRASA_MESIN = [
   'lebih dari sekadar'
 ];
 
-// Portal dan kantor berita. Naskah tidak menautkan media lain: fakta diambil dari sumber primer.
-export const MEDIA_LAIN = [
-  'detik.com', 'kompas.com', 'kompas.id', 'kompas.tv', 'kompasiana.com', 'cnnindonesia.com', 'cnbcindonesia.com',
-  'tempo.co', 'tribunnews.com', 'liputan6.com', 'okezone.com', 'sindonews.com', 'republika.co.id', 'jpnn.com',
-  'kumparan.com', 'viva.co.id', 'fajar.co.id', 'antaranews.com', 'idntimes.com', 'suara.com', 'merdeka.com',
-  'inews.id', 'katadata.co.id', 'bisnis.com', 'kontan.co.id', 'mediaindonesia.com', 'jawapos.com', 'rakyatku.com',
-  'terkini.id', 'herald.id', 'tirto.id', 'beritasatu.com', 'metrotvnews.com', 'tvonenews.com', 'rri.co.id',
-  'tvrinews.com', 'mediasulsel.com', 'news.google.com', 'msn.com', 'yahoo.com'
-];
+// Waktu relatif cepat basi: berita tetap terbaca berhari-hari, jadi pakai nama hari dan tanggal.
+export const WAKTU_RELATIF = ['hari ini', 'kemarin', 'besok', 'lusa', 'tadi pagi', 'tadi siang', 'tadi sore',
+  'tadi malam', 'semalam'];
+// Frasa yang menandakan bahan diambil dari media lain; fakta harus dari sumber primer.
+export const FRASA_MEDIA = ['dilansir', 'melansir', 'dikutip dari', 'seperti diberitakan', 'sebagaimana diberitakan',
+  'informasi yang dihimpun', 'dari berbagai sumber', 'menurut pemberitaan'];
+
+// Portal dan kantor berita (references/media-lain.txt, dipakai juga ambil.py). Naskah tidak menautkan media lain.
+export const MEDIA_LAIN = readFileSync(new URL('../references/media-lain.txt', import.meta.url), 'utf8')
+  .split('\n')
+  .map((s) => s.trim())
+  .filter((s) => s && !s.startsWith('#'));
 
 const tanpaTautan = (t) => String(t || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 const kalimat = (t) =>
@@ -168,6 +172,13 @@ export function periksaGaya(a, { kataMin = 450, kataMaks = 1100 } = {}) {
   const kecil = gabung.toLowerCase();
   for (const f of FRASA_MESIN)
     if (new RegExp(`(^|[^\\p{L}])${f}([^\\p{L}]|$)`, 'u').test(kecil)) masalah.push(`frasa klise: "${f}"`);
+  const ada = (f) => new RegExp(`(^|[^\\p{L}])${f}([^\\p{L}]|$)`, 'u').test(kecil);
+  for (const f of WAKTU_RELATIF.filter(ada)) masalah.push(`waktu relatif "${f}"; tulis nama hari dan tanggal`);
+  for (const f of FRASA_MEDIA.filter(ada)) masalah.push(`frasa sumber media "${f}"; fakta harus dari sumber primer`);
+  const judul = (a.title || '').length,
+    lead = tanpaTautan(a.lead).split(/\s+/).filter(Boolean).length;
+  if (judul < 50 || judul > 100) masalah.push(`judul ${judul} karakter (wajar 60 hingga 90, batas 50 hingga 100)`);
+  if (lead < 20 || lead > 60) masalah.push(`lead ${lead} kata (wajar 25 hingga 45, batas 20 hingga 60)`);
   const pembuka = teksIsi.map((t) => tanpaTautan(t).trim().split(/\s+/)[0]?.toLowerCase()).filter(Boolean);
   const ulang = Object.entries(pembuka.reduce((m, w) => ((m[w] = (m[w] || 0) + 1), m), {})).filter(
     ([w, n]) => n >= 3 && ['selain', 'sementara', 'menurut', 'adapun', 'kemudian', 'lalu'].includes(w)
@@ -175,7 +186,7 @@ export function periksaGaya(a, { kataMin = 450, kataMaks = 1100 } = {}) {
   for (const [w, n] of ulang) masalah.push(`${n} paragraf dibuka dengan "${w}"`);
   if (kata < kataMin) masalah.push(`isi ${kata} kata; minimal ${kataMin} kata agar informatif`);
   if (kata > kataMaks) masalah.push(`isi ${kata} kata; lebih dari ${kataMaks} kata biasanya berisi pengulangan`);
-  const tautan = [a.source_url, ...JSON.stringify(a).matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) =>
+  const tautan = [a.source_url || "", ...JSON.stringify(a).matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) =>
     typeof m === 'string' ? m : m[1]
   );
   for (const u of tautan) {

@@ -187,8 +187,14 @@ def periksa(a, korpus_teks, tautan=True):
         elif not cocok(nilai, desimal, kali, korpus):
             masalah.append(f'angka {tok} tidak ditemukan di sumber atau hitungan: "...{konteks.strip()}..."')
     for b in a.get('blocks', []):
-        if b.get('t') == 'quote' and normal(b.get('text', '')) not in korpus_normal:
+        if b.get('t') != 'quote':
+            continue
+        if normal(b.get('text', '')) not in korpus_normal:
             masalah.append(f'kutipan tidak sama persis dengan sumber: "{b.get("text", "")[:80]}..."')
+        # Nama narasumber (bagian cite sebelum koma pertama) juga harus ada di sumber.
+        nama = normal(re.sub(r'\(.*?\)', '', b.get('cite', '')).split(',')[0])
+        if nama and nama not in korpus_normal:
+            masalah.append(f'narasumber kutipan "{nama}" tidak ditemukan di sumber')
     masalah += cek_hari(teks + '\n' + tanpa_tautan(a.get('caption', '')))
     if tautan:
         urls = [a.get('source_url', '')] + re.findall(r'\]\((https?://[^)\s]+)\)', json.dumps(a, ensure_ascii=False))
@@ -210,9 +216,11 @@ def uji():
     assert '15:30' in jam
     a = {'title': 'Uji', 'lead': 'Rp410,6 miliar dibuka pukul 15.30 WIB, Senin (30/11/2026).',
          'blocks': [{'t': 'p', 'text': 'Ada 999 lot misterius.'},
-                    {'t': 'quote', 'text': 'Kalimat resmi persis.', 'cite': 'X'}]}
-    m = periksa(a, 'Rp410.608.140.980 pada 15:30 tanggal 30/11/2026. "Kalimat resmi, persis."', tautan=False)
+                    {'t': 'quote', 'text': 'Kalimat resmi persis.', 'cite': 'Budi Santoso, Juru Bicara (siaran pers)'}]}
+    m = periksa(a, 'Rp410.608.140.980 pada 15:30 tanggal 30/11/2026. "Kalimat resmi, persis." kata Budi Santoso.', tautan=False)
     assert any('999' in x for x in m) and len(m) == 1, m
+    m = periksa(a, 'Rp410.608.140.980 pada 15:30 tanggal 30/11/2026. "Kalimat resmi, persis." kata Ahmad.', tautan=False)
+    assert any('narasumber' in x for x in m), m
     assert cek_tanggal('Senin (30/11/2026)', 'pada Senin, 30 November 2026') == []
     assert cek_tanggal('Selasa (8/12/2026)', 'pada 9 Desember 2026') != []
     assert cek_hari('Selasa, 8 Desember 2026') == []
