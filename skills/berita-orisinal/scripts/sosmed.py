@@ -211,14 +211,27 @@ KREDIT_MEDIA = re.compile(r'(?i)\b(foto|dok|sumber)\s*[:.]\s*(antara|kompas|deti
                           r'cnn|cnbc|reuters|ap photo|afp|getty|shutterstock|istock)|\bantara\s+foto\b')
 
 
+# Keterangan foto yang hanya berisi nama media, mis. Tribratanews: <div class="article-featured-caption"><span>antara</span>.
+MEDIA_KETERANGAN = re.compile(r'(?i)\b(antara(?!\s+lain)|metro\s?tv|kompas|detik|tribun|tempo|liputan6|okezone|cnn|cnbc|'
+                              r'reuters|afp|getty|shutterstock|istock|kumparan|suara(?!nya)[a-z]{3,}|tvone|inews|sindo|'
+                              r'jpnn|republika|viva|beritasatu|idn\s?times)\b')
+
+
+def kredit_media(halaman):
+    """True bila halaman menyebut foto milik media lain, di teks atau di elemen keterangan foto."""
+    teks = re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', halaman))
+    keterangan = re.findall(r'(?is)<[^>]*class="[^"]*caption[^"]*"[^>]*>(.*?)</(?:div|p)>', halaman)
+    keterangan += re.findall(r'(?is)<figcaption[^>]*>(.*?)</figcaption>', halaman)
+    return bool(KREDIT_MEDIA.search(teks)) or any(MEDIA_KETERANGAN.search(re.sub(r'<[^>]+>', ' ', k)) for k in keterangan)
+
+
 def foto_situs(url):
     """Foto utama halaman siaran pers situs .go.id: og:image, lalu gambar isi pertama yang bukan logo."""
     halaman = unduh(url).decode('utf-8', 'replace')
     judul = re.search(r'<title[^>]*>(.*?)</title>', halaman, re.S)
     calon = re.findall(r'<meta[^>]+(?:og:image|twitter:image)"[^>]+content="([^"]+)"', halaman)
     calon += re.findall(r'<img[^>]+src="([^"]+)"', halaman)
-    teks = re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', halaman))
-    if KREDIT_MEDIA.search(teks):
+    if kredit_media(halaman):
         raise PermissionError('keterangan foto di halaman ini menyebut media lain atau kantor berita; jangan dipakai')
     for c in calon:
         c = urllib.parse.urljoin(url, html.unescape(c))
@@ -420,6 +433,12 @@ def uji():
     assert ukuran_gambar(jpg) == (1280, 720), ukuran_gambar(jpg)
     assert KREDIT_MEDIA.search('Foto: ANTARA/Arnas Padda') and KREDIT_MEDIA.search('ANTARA FOTO/Hafidz Mubarak')
     assert not KREDIT_MEDIA.search('Foto: Humas Pemprov Sulsel') and not KREDIT_MEDIA.search('sumber antara lain APBD')
+    for buruk in ('<div class="article-featured-caption"> <span>antara</span> </div>', '<figcaption>Sumber:suarakendari</figcaption>',
+                  '<div class="article-featured-caption"><span>metrotv</span></div>'):
+        assert kredit_media(buruk), buruk
+    for baik in ('<figcaption>Foto: Humas Polda Sultra</figcaption>', '<div class="article-featured-caption"> <span>-</span> </div>',
+                 '<figcaption>Gubernur bertemu tokoh adat, antara lain Lembaga Adat Tolaki, dan menyampaikan suaranya</figcaption>'):
+        assert not kredit_media(baik), baik
     print('uji lolos')
 
 

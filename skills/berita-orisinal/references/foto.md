@@ -66,6 +66,9 @@ Urutan yang dianjurkan:
 1. **Halaman siaran pers di situs .go.id.** Paling sering berisi foto peristiwa yang asli (pejabat memberi
    keterangan, lokasi proyek, barang bukti). Foto diambil dari `og:image` halaman itu. Ditolak bila keterangan
    fotonya menyebut media lain atau kantor berita, atau lebarnya di bawah 600 piksel.
+   Portal instansi sering memuat ulang foto media: Tribratanews, misalnya, menulis "antara", "metrotv", atau
+   "Sumber: suarakendari" di bawah foto. Keterangan seperti itu juga membuat foto ditolak. Keterangan kosong
+   atau "ilustrasi" lolos, tetapi asalnya tetap tidak terbukti, jadi lihat fotonya sebelum dipakai.
 2. **Unggahan akun resmi di Instagram, X, Facebook, atau TikTok** (daftar di `references/akun-resmi.txt`).
    Butuh Agent-Reach yang dipasang dan di-login-kan pemilik komputer. Bila gambar tidak terbaca otomatis,
    unduh manual lalu pakai `--berkas` dan `--akun`.
